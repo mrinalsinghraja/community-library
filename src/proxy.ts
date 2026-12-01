@@ -36,6 +36,17 @@ const PROTECTED_PREFIXES = ["/reader", "/desk", "/admin", "/account"] as const;
  * the actual session and redirects only a genuinely signed-in visitor.
  */
 
+/** Public pages that read nothing about the visitor. See the cache note below. */
+const CDN_CACHEABLE_PATHS: ReadonlySet<string> = new Set([
+  "/faq",
+  "/guide",
+  "/how-to-join",
+  "/rules",
+  "/terms",
+  "/privacy",
+  "/contact",
+]);
+
 function hasSessionCookie(request: NextRequest): boolean {
   return SESSION_COOKIE_NAMES.some((name) => Boolean(request.cookies.get(name)?.value));
 }
@@ -90,6 +101,28 @@ export default function proxy(request: NextRequest): NextResponse {
 
   const response = NextResponse.next({ request: { headers: requestHeaders } });
   response.headers.set("Content-Security-Policy", buildContentSecurityPolicy(nonce, isDev));
+
+  /*
+   * CPU saving (ADR-078). Every page is rendered per request, and on a quiet
+   * site almost every request wakes a cold function. These pages are the same
+   * for everyone, so the Vercel CDN may keep one copy for an hour. Only an
+   * anonymous visitor's response is marked cacheable: a signed-in response never
+   * is, so nothing personal can be stored. The CSP header and its nonce are
+   * stored with the page, so they still match each other.
+   * `Vercel-CDN-Cache-Control` is used because a plain Cache-Control is ignored
+   * on dynamic pages and is not sent on to the browser.
+   */
+  if (
+    !isDev &&
+    !signedIn &&
+    (request.method === "GET" || request.method === "HEAD") &&
+    CDN_CACHEABLE_PATHS.has(pathname)
+  ) {
+    response.headers.set(
+      "Vercel-CDN-Cache-Control",
+      "public, s-maxage=3600, stale-while-revalidate=86400",
+    );
+  }
   return response;
 }
 

@@ -83,7 +83,9 @@ describe("the reader's guide", () => {
     expect(page).not.toMatch(/getActor|requireActor|requirePermission|redirect\(/);
 
     const proxy = readFileSync(join(ROOT, "src", "proxy.ts"), "utf8");
-    expect(proxy).not.toMatch(/"\/guide"/);
+    // The proxy may *cache* /guide for anonymous visitors, but must never gate it.
+    const protectedList = /PROTECTED_PREFIXES\s*=\s*\[([^\]]*)\]/.exec(proxy)?.[1] ?? "";
+    expect(protectedList).not.toContain("/guide");
   });
 
   it("is in the menu for everybody, signed in or not", () => {

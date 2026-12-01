@@ -3695,3 +3695,11 @@ Counting started when this shipped; earlier traffic cannot be recovered. City is
 from the connection's address, so mobile users may show the provider's hub. A
 user is one device on one day, not one person. Anyone can inflate a count by
 calling the endpoint; it is a gauge, not an audit.
+
+## ADR-078: Let the CDN keep the public information pages (2026-12-01)
+
+**Context.** On the Hobby plan the dashboard showed the library using about 20 minutes of Fluid Active CPU in 30 days (about 9% of the team's 4 hours) with almost no real visitors. Every page renders per request, so each stray request, bot or visit wakes a cold function.
+
+**Decision.** `src/proxy.ts` marks `/faq`, `/guide`, `/how-to-join`, `/rules`, `/terms`, `/privacy` and `/contact` with `Vercel-CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400`, only for an anonymous GET. A response to a signed-in visitor is never marked cacheable.
+
+**Consequences.** Repeat requests for these pages cost no function time. A signed-in visitor may see the signed-out header on these pages for up to an hour after a cached copy exists. Pages that show anything about a person (`/`, `/books`, `/my-books`, `/account`) are not cached.
