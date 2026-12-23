@@ -202,6 +202,8 @@ Running a library like this for your own community, or spotted something unclear
 [Open an issue](https://github.com/mrinalsinghraja/community-library/issues) — questions, bug reports and
 documentation fixes are all welcome. Run `npm run verify` before sending a pull request.
 
+If the project is useful to you, a star on GitHub helps other communities find it.
+
 ## Licence and ownership
 
 [MIT](LICENSE). Take it, rebrand it, run it for your own community — free, for
