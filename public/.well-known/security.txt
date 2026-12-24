@@ -1,0 +1,5 @@
+Contact: mailto:mrinalsinghraja@gmail.com
+Expires: 2027-12-01T00:00:00.000Z
+Policy: https://www.msrx.co.in/security
+Preferred-Languages: en
+Canonical: https://library.msrx.co.in/.well-known/security.txt
