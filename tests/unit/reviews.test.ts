@@ -10,6 +10,7 @@ import {
   normaliseReviewText,
   ratingSentence,
   reminderHeadline,
+  reviewLinkLabel,
   starFills,
 } from "@/lib/reviews";
 
@@ -93,6 +94,16 @@ describe("the average", () => {
 
   it("says so plainly when nobody has rated it", () => {
     expect(ratingSentence({ average: 0, count: 0 })).toBe("No ratings yet");
+  });
+});
+
+describe("the link to a book’s reviews", () => {
+  it.each([
+    [0, 0, "No ratings yet"],
+    [5, 1, "5.0 (1 rating)"],
+    [4.3333, 12, "4.3 (12 ratings)"],
+  ] as const)("starts with the visible text for %s from %s readers", (average, count, text) => {
+    expect(reviewLinkLabel({ average, count }, "The Blue Kite")).toBe(`${text} — Reviews of The Blue Kite`);
   });
 });
 

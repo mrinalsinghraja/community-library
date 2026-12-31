@@ -116,6 +116,17 @@ export function formatAverage(average: number): string {
   return average.toFixed(1);
 }
 
+export function formatRatingCount(count: number): string {
+  return `(${count} ${count === 1 ? "rating" : "ratings"})`;
+}
+
+export function reviewLinkLabel(summary: RatingSummary, title: string): string {
+  const text = summary.count === 0
+    ? ratingSentence(summary)
+    : `${formatAverage(summary.average)} ${formatRatingCount(summary.count)}`;
+  return `${text} — Reviews of ${title}`;
+}
+
 /**
  * The rating, in a sentence.
  *

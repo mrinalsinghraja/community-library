@@ -127,7 +127,7 @@ export async function SiteHeader({ branding }: { branding: Branding }) {
         <Link
           href="/"
           className="flex items-center gap-3 no-underline sm:gap-4"
-          aria-label={`${branding.libraryName} — home`}
+          aria-label={`${branding.libraryName} ${branding.communityName} — home`}
         >
           <LibraryLogo
             logoUrl={branding.logoUrl}
@@ -137,7 +137,7 @@ export async function SiteHeader({ branding }: { branding: Branding }) {
           />
           <span className="flex flex-col leading-tight">
             <span className="font-display text-lg font-semibold text-ink sm:text-2xl">
-              {branding.libraryName}
+              {branding.libraryName}{" "}
             </span>
             <span className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft sm:text-sm">
               {branding.communityName}

@@ -20,6 +20,7 @@ import {
   borrowCountLabel,
   statusDefinition,
 } from "@/lib/catalogue";
+import { reviewLinkLabel } from "@/lib/reviews";
 import { getActor } from "@/server/authz";
 import { isAppError } from "@/server/lib/errors";
 import { getBrandingSafe, getCurrentLibrary } from "@/server/lib/settings";
@@ -174,7 +175,7 @@ export default async function BookDetailPage({
               <a
                 href="#reviews-heading"
                 className="inline-flex no-underline hover:opacity-80"
-                aria-label={`Read what readers thought of ${book.title}`}
+                aria-label={reviewLinkLabel(book.rating, book.title)}
               >
                 <RatingSummaryLine summary={book.rating} />
               </a>

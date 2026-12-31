@@ -37,7 +37,10 @@ export function BookReviews({
   return (
     <section aria-labelledby="reviews-heading" className="mt-14">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between">
-        <h2 id="reviews-heading" className="garden-rule inline-block text-2xl sm:text-3xl">
+        <h2
+          id="reviews-heading"
+          className="garden-rule inline-block scroll-mt-4 text-2xl sm:text-3xl md:scroll-mt-56 lg:scroll-mt-44"
+        >
           What readers thought
         </h2>
       </div>
