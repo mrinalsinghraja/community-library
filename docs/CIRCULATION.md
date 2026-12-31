@@ -96,6 +96,11 @@ over. Everything lives in the query string, so the whole flow works with
 JavaScript switched off, the browser's back button steps backwards through it,
 and a half-finished issue can be handed to a colleague as a link.
 
+On the demo desk, open **Lending → Issue**. Use the **Find** button beside
+each search box to pick the reader and the copy.
+
+![Issue a book with separate searches for a reader by name or card number and a book by ID, title or author](screenshots/staff-circulation.png)
+
 The confirmation card shows the reader, their card number, the book, its author,
 its **Book ID**, its condition and the resulting due date — computed on the
 server, in the library's timezone — before anything is written.

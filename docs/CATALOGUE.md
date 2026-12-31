@@ -337,6 +337,11 @@ key, and nobody should be able to enumerate the catalogue by who lives where.
 | Include archived | never | ✅ |
 | Sort | newest | newest / title / author / Book ID |
 
+On the demo desk, open **Shelves → Book list**, choose the filters and select
+**Apply**. Check the number on **Download** before exporting the list.
+
+![Book list with shelf, age, condition and status filters above the Excel and PDF options](screenshots/staff-books.png)
+
 All of it runs in PostgreSQL, driven by the query string. That buys three things
 at once: the browser is never handed the whole catalogue to sort, the filter
 forms work with JavaScript switched off, and a librarian can bookmark or send
