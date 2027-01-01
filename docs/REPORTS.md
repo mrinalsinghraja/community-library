@@ -5,6 +5,12 @@ feature does, who can use it, and what it deliberately will not do.
 
 Design reasoning is in **ADR-045**.
 
+Open **The room → Reports**, set **From** and **To**, then choose **Show this
+period**. Both dates count. In the demo below, the one book borrowed during
+the period is still out today.
+
+![Reports with the date range above the borrowing totals for one reader and one book](screenshots/staff-reports.png)
+
 ## What can be exported
 
 | Report | Screen | Who can export it |

@@ -48,6 +48,11 @@ Four tests in `tests/database/settings.test.ts` hold this line.
 
 ### Your library
 
+On the demo desk, the Super Admin opens **Admin → Settings** to change the
+library name, timezone or date format. These are the first three fields.
+
+![Your library section with Library name, Timezone and How dates are written](screenshots/staff-settings.png)
+
 | Setting | Column | Notes |
 |---|---|---|
 | Library name | `library.name` | Not on the branding screen — one field, one home |
