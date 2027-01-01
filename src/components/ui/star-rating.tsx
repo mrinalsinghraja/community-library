@@ -1,7 +1,9 @@
 import { cn } from "@/lib/cn";
 import {
+  NO_RATINGS,
   RATING_MAX,
   formatAverage,
+  formatRatingCount,
   ratingSentence,
   starFills,
   type RatingSummary,
@@ -94,7 +96,7 @@ export function StarRow({
 export function RatingSummaryLine({
   summary,
   size = "md",
-  emptyLabel = "No ratings yet",
+  emptyLabel = ratingSentence(NO_RATINGS),
   className,
 }: {
   summary: RatingSummary;
@@ -143,9 +145,7 @@ export function RatingSummaryLine({
       </span>
 
       <span aria-hidden="true" className="text-ink-soft">
-        {size === "sm"
-          ? `(${summary.count})`
-          : `(${summary.count} ${summary.count === 1 ? "rating" : "ratings"})`}
+        {size === "sm" ? `(${summary.count})` : formatRatingCount(summary.count)}
       </span>
     </span>
   );

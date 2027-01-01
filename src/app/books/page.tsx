@@ -302,11 +302,14 @@ export default async function BooksPage({
               </EmptyState>
             )
           ) : (
-            <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
-              {result.items.map((book) => (
-                <BookCardTile key={book.code} book={book} />
-              ))}
-            </ul>
+            <>
+              <h2 className="sr-only">Books</h2>
+              <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
+                {result.items.map((book) => (
+                  <BookCardTile key={book.code} book={book} />
+                ))}
+              </ul>
+            </>
           )}
         </div>
 
